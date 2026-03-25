@@ -34,11 +34,19 @@ export default function Suggestions() {
     <AppLayout>
       <div className="space-y-8 pb-20 max-w-5xl mx-auto">
         
-        <div className="text-center py-10">
-          <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4">Starter Templates</h1>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Not sure what to ask Kai? Use these pre-built prompts to instantly generate workflows, analyze data, or organize your tasks.
-          </p>
+        {/* Suggestions Hero Banner */}
+        <div className="relative w-full rounded-3xl overflow-hidden shadow-xl">
+          <img
+            src={`${import.meta.env.BASE_URL}images/suggestions-banner.png`}
+            alt="Starter Templates"
+            className="w-full h-44 md:h-60 object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent flex flex-col justify-center px-8 md:px-12">
+            <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-lg mb-2">Starter Templates</h1>
+            <p className="text-white/80 text-base md:text-lg max-w-md">
+              Not sure what to ask Kai? Use these pre-built prompts to instantly get started.
+            </p>
+          </div>
         </div>
 
         <div className="space-y-6">

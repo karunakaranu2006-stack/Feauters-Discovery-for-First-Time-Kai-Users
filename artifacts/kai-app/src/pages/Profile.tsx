@@ -16,7 +16,20 @@ export default function Profile() {
   return (
     <AppLayout>
       <div className="space-y-8 max-w-5xl mx-auto pb-20">
-        
+
+        {/* Profile Hero Banner */}
+        <div className="relative w-full rounded-3xl overflow-hidden shadow-xl">
+          <img
+            src={`${import.meta.env.BASE_URL}images/profile-banner.png`}
+            alt="Profile"
+            className="w-full h-44 md:h-60 object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent flex flex-col justify-center px-8 md:px-12">
+            <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-lg mb-2">My Profile</h1>
+            <p className="text-white/80 text-base md:text-lg max-w-md">Your stats, badges, and activity all in one place.</p>
+          </div>
+        </div>
+
         {/* Header Profile Card */}
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
           <Card className="p-8 rounded-3xl overflow-hidden relative border-border/50 shadow-lg">

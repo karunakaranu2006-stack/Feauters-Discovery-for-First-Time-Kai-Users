@@ -49,9 +49,17 @@ export default function Rewards() {
     <AppLayout>
       <div className="space-y-8 pb-20 max-w-4xl mx-auto">
         
-        <div className="text-center py-6">
-          <h1 className="text-4xl font-extrabold tracking-tight mb-2">Your Rewards</h1>
-          <p className="text-muted-foreground text-lg">Build habits, earn points, and unlock special capabilities.</p>
+        {/* Rewards Hero Banner */}
+        <div className="relative w-full rounded-3xl overflow-hidden shadow-xl">
+          <img
+            src={`${import.meta.env.BASE_URL}images/rewards-banner.png`}
+            alt="Rewards"
+            className="w-full h-44 md:h-60 object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent flex flex-col justify-center px-8 md:px-12">
+            <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-lg mb-2">Your Rewards</h1>
+            <p className="text-white/80 text-base md:text-lg max-w-md">Build habits, earn points, and unlock special capabilities.</p>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

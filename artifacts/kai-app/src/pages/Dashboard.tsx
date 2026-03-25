@@ -19,7 +19,7 @@ export default function Dashboard() {
   const { speak } = useSpeech();
   const [searchQuery, setSearchQuery] = useState('');
   
-  const { isListening, startListening, stopListening, transcript } = useVoiceCommand((text) => {
+  const { isListening, startListening, stopListening } = useVoiceCommand((text) => {
     setSearchQuery(text);
   });
 
@@ -30,13 +30,11 @@ export default function Dashboard() {
     const resetTimer = () => {
       setShowInactivityTip(false);
       clearTimeout(timeout);
-      timeout = setTimeout(() => setShowInactivityTip(true), 10000); // 10s idle
+      timeout = setTimeout(() => setShowInactivityTip(true), 10000);
     };
-
     window.addEventListener('mousemove', resetTimer);
     window.addEventListener('keydown', resetTimer);
     resetTimer();
-
     return () => {
       clearTimeout(timeout);
       window.removeEventListener('mousemove', resetTimer);
@@ -56,37 +54,43 @@ export default function Dashboard() {
   return (
     <AppLayout>
       <motion.div variants={containerVariants} initial="hidden" animate="show" className="space-y-8 pb-20">
-        
-        {/* Header & Search */}
-        <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
-          <motion.div variants={itemVariants}>
-            <h1 className="text-4xl font-extrabold tracking-tight mb-1">
-              {t.welcome}, <span className="text-primary">{user?.username}</span> 👋
-            </h1>
-            <p className="text-muted-foreground text-lg">What would you like to explore today?</p>
-          </motion.div>
 
-          <motion.div variants={itemVariants} className="w-full md:w-96 relative group">
-            <div className="absolute inset-0 bg-primary/20 rounded-2xl blur-xl group-focus-within:bg-primary/30 transition-all" />
-            <div className="relative flex items-center bg-card rounded-2xl border border-border/50 shadow-sm p-1">
-              <Search className="w-5 h-5 text-muted-foreground ml-3" />
-              <Input 
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={isListening ? "Listening..." : t.search}
-                className="border-0 shadow-none focus-visible:ring-0 bg-transparent"
-              />
-              <Button 
-                variant={isListening ? "destructive" : "ghost"} 
-                size="icon" 
-                className={`rounded-xl mr-1 transition-all ${isListening ? 'animate-pulse' : ''}`}
-                onClick={isListening ? stopListening : startListening}
-              >
-                <Mic className="w-5 h-5" />
-              </Button>
-            </div>
-          </motion.div>
-        </div>
+        {/* Hero Banner with overlay text */}
+        <motion.div variants={itemVariants} className="relative w-full rounded-3xl overflow-hidden shadow-2xl">
+          <img
+            src={`${import.meta.env.BASE_URL}images/dashboard-banner.png`}
+            alt="Kai Dashboard Hero"
+            className="w-full h-52 md:h-72 object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent flex flex-col justify-center px-8 md:px-12">
+            <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-lg mb-2">
+              {t.welcome}, <span className="text-violet-300">{user?.username ?? "Explorer"}</span> 👋
+            </h1>
+            <p className="text-white/80 text-base md:text-lg max-w-md">What would you like to explore today?</p>
+          </div>
+        </motion.div>
+
+        {/* Voice Search Bar */}
+        <motion.div variants={itemVariants} className="relative group">
+          <div className="absolute inset-0 bg-primary/20 rounded-2xl blur-xl group-focus-within:bg-primary/30 transition-all" />
+          <div className="relative flex items-center bg-card rounded-2xl border border-border/50 shadow-sm p-1">
+            <Search className="w-5 h-5 text-muted-foreground ml-3" />
+            <Input 
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={isListening ? "Listening..." : t.search}
+              className="border-0 shadow-none focus-visible:ring-0 bg-transparent"
+            />
+            <Button 
+              variant={isListening ? "destructive" : "ghost"} 
+              size="icon" 
+              className={`rounded-xl mr-1 transition-all ${isListening ? 'animate-pulse' : ''}`}
+              onClick={isListening ? stopListening : startListening}
+            >
+              <Mic className="w-5 h-5" />
+            </Button>
+          </div>
+        </motion.div>
 
         {/* Inactivity Tip */}
         <motion.div 
@@ -130,7 +134,6 @@ export default function Dashboard() {
                       {feature.icon === 'zap' && <Zap className="w-6 h-6" />}
                       {feature.icon === 'bell' && <BellRing className="w-6 h-6" />}
                       {feature.icon === 'sparkles' && <Sparkles className="w-6 h-6" />}
-                      {/* Fallback */}
                       {!['zap', 'bell', 'sparkles'].includes(feature.icon) && <Sparkles className="w-6 h-6" />}
                     </div>
                     <h3 className="font-bold text-xl mb-2">{feature.title}</h3>
@@ -145,7 +148,7 @@ export default function Dashboard() {
           </div>
         </motion.div>
 
-        {/* Mascot / "Did you know" */}
+        {/* Did You Know — mascot section */}
         <motion.div variants={itemVariants} className="mt-12 bg-gradient-to-r from-card to-primary/5 rounded-3xl p-8 border border-border shadow-sm flex flex-col md:flex-row items-center gap-8 relative overflow-hidden">
           <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-primary/20 blur-3xl rounded-full" />
           <img 

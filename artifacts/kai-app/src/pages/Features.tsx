@@ -36,10 +36,18 @@ export default function Features() {
   return (
     <AppLayout>
       <div className="space-y-8 pb-20">
-        
-        <div className="flex flex-col gap-2">
-          <h1 className="text-4xl font-extrabold tracking-tight">Feature Explorer</h1>
-          <p className="text-lg text-muted-foreground">Discover all the capabilities Kai offers to enhance your workflow.</p>
+
+        {/* Feature Explorer Hero Banner */}
+        <div className="relative w-full rounded-3xl overflow-hidden shadow-xl">
+          <img
+            src={`${import.meta.env.BASE_URL}images/features-banner.png`}
+            alt="Feature Explorer"
+            className="w-full h-44 md:h-60 object-cover"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent flex flex-col justify-center px-8 md:px-12">
+            <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-lg mb-2">Feature Explorer</h1>
+            <p className="text-white/80 text-base md:text-lg max-w-md">Discover all the capabilities Kai offers to enhance your workflow.</p>
+          </div>
         </div>
 
         <div className="flex flex-col md:flex-row gap-4 items-center justify-between bg-card p-4 rounded-2xl border border-border shadow-sm">
