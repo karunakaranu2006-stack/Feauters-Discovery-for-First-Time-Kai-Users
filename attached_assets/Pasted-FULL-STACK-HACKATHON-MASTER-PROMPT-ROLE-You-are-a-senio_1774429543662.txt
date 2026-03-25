@@ -1,0 +1,246 @@
+FULL-STACK HACKATHON MASTER PROMPT
+
+ROLE
+You are a senior full-stack developer and UX designer building a hackathon-winning web application.
+
+PROJECT TITLE
+Kai Smart Feature Discovery Assistant
+
+PROBLEM STATEMENT
+Design and develop a system that helps first-time Kai users discover features easily, without confusion or a steep learning curve.
+
+CORE OBJECTIVE
+Create an interactive feature discovery experience that includes:
+- Smart suggestions
+- Guided onboarding
+- Accessibility-first design
+- Reward-based engagement
+
+TECH STACK (MANDATORY)
+
+Backend:
+- Java 17+
+- Spring Boot
+- REST APIs
+- Spring Security (basic or JWT)
+- JPA / Hibernate
+
+Database:
+- MySQL
+
+Frontend:
+- HTML5
+- CSS3
+- JavaScript (Vanilla)
+- Fully responsive (mobile + desktop)
+
+CORE FEATURES TO IMPLEMENT
+
+1. Smart Feature Discovery System
+- Show contextual suggestions like:
+  - Try uploading a file
+  - Search documents
+  - Ask Kai a question
+
+- Behavior:
+  - First-time users → onboarding suggestions
+  - Returning users → personalized suggestions
+
+2. Suggestion Panel (Capability Guide)
+- Display:
+  - Sample prompts
+  - Starter templates
+  - Feature cards with icons
+
+Example:
+- Upload your first document
+- Search for answers
+- Explore AI tools
+
+3. Contextual “Try This” Moments
+- Trigger suggestions based on:
+  - User inactivity
+  - Page interaction
+  - Feature usage
+
+Example:
+If user is idle → show tooltip: Try searching something
+
+4. Accessibility (CRITICAL)
+
+TalkBack (for blind users)
+- Implement Text-to-Speech using browser API
+- System reads:
+  - Buttons
+  - Suggestions
+  - Alerts
+
+- Add toggle: Enable Voice Assistant
+
+Visual UI (for uneducated users)
+- Use icons and images instead of heavy text
+
+Examples:
+- Upload = icon
+- Search = icon
+- Voice = icon
+
+5. Accessibility Toolbar (Right-side floating panel)
+
+Include:
+- Increase text size
+- Decrease text size
+- Reset text
+- High contrast mode
+- Light background mode
+- Grayscale mode
+- Readable font toggle
+
+6. Reward & Retention System
+- Track daily login streak
+- If user logs in 10 consecutive days:
+  - Reward:
+    - 10 extra searches OR
+    - Bonus file uploads
+
+- Show:
+  - Progress bar
+  - Reward popup
+
+7. Authentication System
+
+Demo Credentials:
+Username: demo_user
+Password: password123
+
+8. Responsive Multi-Page UI
+
+Pages REQUIRED:
+- Login Page
+- Dashboard
+- Feature Explorer
+- Suggestion Panel Page
+- Rewards Page
+- Profile Page
+
+9. UI/UX REQUIREMENTS
+- Modern design
+- Attractive colors
+- Smooth animations
+- Mobile-first
+- Card-based layout
+- Icons + illustrations
+
+10. EXTRA FEATURES (FOR IMPRESSING HR)
+- Voice command input (speech-to-text)
+- AI chatbot assistant
+- “Did you know?” tips
+- Feature usage progress tracker
+- Dark mode
+- Multi-language support
+- Floating quick action button
+
+DATABASE DESIGN (MySQL)
+
+Table: users
+- id
+- username
+- password
+- login_streak
+- last_login_date
+- reward_points
+
+Table: features
+- id
+- name
+- description
+- icon
+
+Table: user_activity
+- id
+- user_id
+- action
+- timestamp
+
+BACKEND REQUIREMENTS
+
+APIs:
+
+Authentication
+POST /api/auth/login
+
+Feature Suggestions
+GET /api/features/suggestions
+
+Rewards
+POST /api/user/login-streak
+GET /api/user/rewards
+
+Activity Tracking
+POST /api/activity
+
+Architecture:
+- Controller
+- Service
+- Repository
+- DTOs
+- Exception handling
+
+FRONTEND REQUIREMENTS
+
+Login Page
+- Styled form
+- Validation
+- Demo autofill option
+
+Dashboard
+- Welcome message
+- Suggestion cards
+- Quick actions
+
+Feature Explorer
+- Grid layout with icons
+
+Accessibility Panel
+- Floating right-side toolbar
+
+Voice Feature (JavaScript)
+
+function speak(text) {
+  const speech = new SpeechSynthesisUtterance(text);
+  speech.lang = "en-US";
+  window.speechSynthesis.speak(speech);
+}
+
+SMART LOGIC
+- Detect first-time login
+- Show onboarding walkthrough
+- Track user actions
+- Adapt suggestions dynamically
+
+FINAL OUTPUT REQUIREMENTS
+- Complete Spring Boot backend
+- MySQL schema
+- Full frontend (HTML, CSS, JS)
+- API integration
+- Clean folder structure
+- Ready-to-run code
+
+TEST SCENARIOS
+- First-time user onboarding
+- Blind user using voice
+- Low-literacy user using icons
+- Reward after 10 logins
+
+GOAL
+Build a system that:
+- Reduces confusion
+- Improves engagement
+- Is accessible to all users
+- Feels modern and intuitive
+
+IMPORTANT
+- Write clean and well-structured code like human not ai
+- Follow best practices
+- Add comments
+- Ensure responsiveness

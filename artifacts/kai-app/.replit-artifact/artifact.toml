@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Kai Smart Feature Discovery"
+version = "1.0.0"
+id = "artifacts/kai-app"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 21896
+
+[services.development]
+run = "pnpm --filter @workspace/kai-app run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/kai-app", "run", "build" ]
+publicDir = "artifacts/kai-app/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "21896"
+BASE_PATH = "/"

@@ -21,7 +21,8 @@ pnpm workspace monorepo using TypeScript. Each package manages its own dependenc
 ```text
 artifacts-monorepo/
 ├── artifacts/              # Deployable applications
-│   └── api-server/         # Express API server
+│   ├── api-server/         # Express API server
+│   └── kai-app/            # Kai Smart Feature Discovery (React + Vite)
 ├── lib/                    # Shared libraries
 │   ├── api-spec/           # OpenAPI spec + Orval codegen config
 │   ├── api-client-react/   # Generated React Query hooks
@@ -34,6 +35,43 @@ artifacts-monorepo/
 ├── tsconfig.json           # Root TS project references
 └── package.json            # Root package with hoisted devDeps
 ```
+
+## Application: Kai Smart Feature Discovery
+
+### Features
+- **Login Page** — Split-panel design with hero image, demo credentials autofill (demo_user / password123)
+- **Dashboard** — Personalized feature suggestions, voice search, inactivity tips, "Did you know?" section
+- **Feature Explorer** — Grid of all features with category filter tabs
+- **Suggestion Panel** — Sample prompts and starter templates with copy functionality
+- **Rewards Page** — Daily login streak, progress bar to 10-day milestone, confetti celebration
+- **Profile Page** — User stats, avatar, recent activity log
+- **Accessibility Toolbar** — Floating right-side panel: text size, high contrast, grayscale, readable font, voice toggle
+- **Voice Features** — TTS (SpeechSynthesis) and voice command input (SpeechRecognition)
+- **Dark Mode** — Full dark/light mode toggle
+- **Multi-language** — English / Spanish / French UI label switching
+
+### Demo Credentials
+- Username: `demo_user`
+- Password: `password123`
+
+### DB Tables
+- `users` — id, username, password, login_streak, last_login_date, reward_points, is_first_login
+- `features` — id, name, description, icon, category, usage_count
+- `user_activity` — id, user_id, action, timestamp
+- `sessions` — id, user_id, token, expires_at (cookie-based auth)
+
+### API Endpoints
+- `POST /api/auth/login` — authenticates user, sets session cookie
+- `POST /api/auth/logout` — clears session cookie
+- `GET /api/auth/me` — returns current user info
+- `GET /api/features/suggestions?context=` — contextual suggestions (firstTime, idle, or returning)
+- `GET /api/features/all` — all feature cards
+- `GET /api/features/templates` — starter prompt templates
+- `GET /api/user/rewards` — streak and reward points
+- `POST /api/user/login-streak` — updates streak on login
+- `GET /api/user/profile` — user profile
+- `POST /api/activity` — tracks user actions
+- `GET /api/activity/recent` — recent activity list
 
 ## TypeScript & Composite Projects
 
@@ -55,42 +93,25 @@ Every package extends `tsconfig.base.json` which sets `composite: true`. The roo
 Express 5 API server. Routes live in `src/routes/` and use `@workspace/api-zod` for request and response validation and `@workspace/db` for persistence.
 
 - Entry: `src/index.ts` — reads `PORT`, starts Express
-- App setup: `src/app.ts` — mounts CORS, JSON/urlencoded parsing, routes at `/api`
-- Routes: `src/routes/index.ts` mounts sub-routers; `src/routes/health.ts` exposes `GET /health` (full path: `/api/health`)
+- App setup: `src/app.ts` — mounts CORS, cookie-parser, JSON parsing, routes at `/api`
+- Routes: `src/routes/index.ts` mounts sub-routers
 - Depends on: `@workspace/db`, `@workspace/api-zod`
-- `pnpm --filter @workspace/api-server run dev` — run the dev server
-- `pnpm --filter @workspace/api-server run build` — production esbuild bundle (`dist/index.cjs`)
-- Build bundles an allowlist of deps (express, cors, pg, drizzle-orm, zod, etc.) and externalizes the rest
+
+### `artifacts/kai-app` (`@workspace/kai-app`)
+
+React + Vite frontend for the Kai Smart Feature Discovery app.
+
+- Built with: React 19, Tailwind CSS v4, Framer Motion, Zustand, Lucide icons
+- State: Zustand store (`src/store/use-app-store.ts`) for accessibility, language, auth
+- Hooks: `use-speech.ts` (TTS), `use-voice-command.ts` (STT)
+- Pages: Login, Dashboard, Features, Suggestions, Rewards, Profile
 
 ### `lib/db` (`@workspace/db`)
 
-Database layer using Drizzle ORM with PostgreSQL. Exports a Drizzle client instance and schema models.
-
-- `src/index.ts` — creates a `Pool` + Drizzle instance, exports schema
-- `src/schema/index.ts` — barrel re-export of all models
-- `src/schema/<modelname>.ts` — table definitions with `drizzle-zod` insert schemas (no models definitions exist right now)
-- `drizzle.config.ts` — Drizzle Kit config (requires `DATABASE_URL`, automatically provided by Replit)
-- Exports: `.` (pool, db, schema), `./schema` (schema only)
-
-Production migrations are handled by Replit when publishing. In development, we just use `pnpm --filter @workspace/db run push`, and we fallback to `pnpm --filter @workspace/db run push-force`.
+Database layer using Drizzle ORM with PostgreSQL.
 
 ### `lib/api-spec` (`@workspace/api-spec`)
 
-Owns the OpenAPI 3.1 spec (`openapi.yaml`) and the Orval config (`orval.config.ts`). Running codegen produces output into two sibling packages:
-
-1. `lib/api-client-react/src/generated/` — React Query hooks + fetch client
-2. `lib/api-zod/src/generated/` — Zod schemas
+OpenAPI spec + Orval codegen config.
 
 Run codegen: `pnpm --filter @workspace/api-spec run codegen`
-
-### `lib/api-zod` (`@workspace/api-zod`)
-
-Generated Zod schemas from the OpenAPI spec (e.g. `HealthCheckResponse`). Used by `api-server` for response validation.
-
-### `lib/api-client-react` (`@workspace/api-client-react`)
-
-Generated React Query hooks and fetch client from the OpenAPI spec (e.g. `useHealthCheck`, `healthCheck`).
-
-### `scripts` (`@workspace/scripts`)
-
-Utility scripts package. Each script is a `.ts` file in `src/` with a corresponding npm script in `package.json`. Run scripts via `pnpm --filter @workspace/scripts run <script>`. Scripts can import any workspace package (e.g., `@workspace/db`) by adding it as a dependency in `scripts/package.json`.

@@ -1,0 +1,22 @@
+packages:
+  "framer-motion": "For smooth page transitions and micro-interactions"
+  "zustand": "For global state management (accessibility, language, auth state)"
+  "canvas-confetti": "For visual reward popups when milestones are reached"
+  "date-fns": "For formatting activity timestamps"
+  "lucide-react": "For UI icons"
+
+images:
+  - path: "artifacts/kai-app/public/images/hero-bg.png"
+    description: "Abstract modern 3D fluid gradient mesh in deep violet, indigo, and bright electric blue with soft glowing light leaks on a dark background, highly polished, ultra premium"
+    aspect_ratio: "16:9"
+  - path: "artifacts/kai-app/public/images/kai-mascot.png"
+    description: "A cute, friendly, abstract 3D robotic assistant character made of glowing translucent materials in purple and blue, floating, approachable and helpful, on a transparent background"
+    aspect_ratio: "1:1"
+  - path: "artifacts/kai-app/public/images/reward-chest.png"
+    description: "A magical glowing treasure chest opening slightly, radiating bright purple and gold light, 3D stylized icon, clean and modern"
+    aspect_ratio: "1:1"
+
+notes:
+  - Using generated hooks from @workspace/api-client-react
+  - Accessibility settings use CSS variables and class toggles on the document root
+  - SpeechSynthesis and SpeechRecognition APIs are used natively

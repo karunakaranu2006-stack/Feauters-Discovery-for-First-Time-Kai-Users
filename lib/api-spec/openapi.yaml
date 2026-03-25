@@ -1,15 +1,22 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Kai Smart Feature Discovery API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: auth
+    description: Authentication operations
+  - name: features
+    description: Feature discovery operations
+  - name: user
+    description: User profile and rewards
+  - name: activity
+    description: Activity tracking
 paths:
   /healthz:
     get:
@@ -24,6 +31,188 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      summary: Login user
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/LoginResponse"
+        "401":
+          description: Invalid credentials
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /auth/logout:
+    post:
+      operationId: logout
+      tags: [auth]
+      summary: Logout user
+      responses:
+        "200":
+          description: Logout successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /auth/me:
+    get:
+      operationId: getCurrentUser
+      tags: [auth]
+      summary: Get current user
+      responses:
+        "200":
+          description: Current user info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+        "401":
+          description: Not authenticated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+  /features/suggestions:
+    get:
+      operationId: getFeatureSuggestions
+      tags: [features]
+      summary: Get contextual feature suggestions
+      parameters:
+        - in: query
+          name: context
+          schema:
+            type: string
+          description: Context for suggestions (e.g. "idle", "firstTime")
+      responses:
+        "200":
+          description: List of feature suggestions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/FeatureSuggestion"
+
+  /features/all:
+    get:
+      operationId: getAllFeatures
+      tags: [features]
+      summary: Get all features
+      responses:
+        "200":
+          description: All features
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Feature"
+
+  /features/templates:
+    get:
+      operationId: getStarterTemplates
+      tags: [features]
+      summary: Get starter templates
+      responses:
+        "200":
+          description: Starter templates
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StarterTemplate"
+
+  /user/rewards:
+    get:
+      operationId: getUserRewards
+      tags: [user]
+      summary: Get user rewards and streak info
+      responses:
+        "200":
+          description: User rewards
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserRewards"
+
+  /user/login-streak:
+    post:
+      operationId: updateLoginStreak
+      tags: [user]
+      summary: Update login streak on login
+      responses:
+        "200":
+          description: Updated streak info
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserRewards"
+
+  /user/profile:
+    get:
+      operationId: getUserProfile
+      tags: [user]
+      summary: Get full user profile
+      responses:
+        "200":
+          description: User profile
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserProfile"
+
+  /activity:
+    post:
+      operationId: trackActivity
+      tags: [activity]
+      summary: Track user activity
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TrackActivityRequest"
+      responses:
+        "200":
+          description: Activity tracked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MessageResponse"
+
+  /activity/recent:
+    get:
+      operationId: getRecentActivity
+      tags: [activity]
+      summary: Get recent user activity
+      responses:
+        "200":
+          description: Recent activity list
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityItem"
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +223,186 @@ components:
       required:
         - status
 
+    LoginRequest:
+      type: object
+      properties:
+        username:
+          type: string
+        password:
+          type: string
+      required:
+        - username
+        - password
+
+    LoginResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        user:
+          $ref: "#/components/schemas/UserProfile"
+        message:
+          type: string
+      required:
+        - success
+        - user
+        - message
+
+    UserProfile:
+      type: object
+      properties:
+        id:
+          type: integer
+        username:
+          type: string
+        loginStreak:
+          type: integer
+        rewardPoints:
+          type: integer
+        isFirstLogin:
+          type: boolean
+        lastLoginDate:
+          type: string
+          nullable: true
+      required:
+        - id
+        - username
+        - loginStreak
+        - rewardPoints
+        - isFirstLogin
+
+    UserRewards:
+      type: object
+      properties:
+        loginStreak:
+          type: integer
+        rewardPoints:
+          type: integer
+        streakMilestone:
+          type: integer
+        bonusEarned:
+          type: boolean
+        bonusType:
+          type: string
+          nullable: true
+        nextMilestone:
+          type: integer
+        progressPercent:
+          type: number
+      required:
+        - loginStreak
+        - rewardPoints
+        - streakMilestone
+        - bonusEarned
+        - nextMilestone
+        - progressPercent
+
+    FeatureSuggestion:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        icon:
+          type: string
+        action:
+          type: string
+        category:
+          type: string
+        isNew:
+          type: boolean
+      required:
+        - id
+        - title
+        - description
+        - icon
+        - action
+        - category
+        - isNew
+
+    Feature:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: string
+        icon:
+          type: string
+        category:
+          type: string
+        usageCount:
+          type: integer
+      required:
+        - id
+        - name
+        - description
+        - icon
+        - category
+        - usageCount
+
+    StarterTemplate:
+      type: object
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: string
+        prompt:
+          type: string
+        icon:
+          type: string
+        category:
+          type: string
+      required:
+        - id
+        - title
+        - description
+        - prompt
+        - icon
+        - category
+
+    TrackActivityRequest:
+      type: object
+      properties:
+        action:
+          type: string
+      required:
+        - action
+
+    ActivityItem:
+      type: object
+      properties:
+        id:
+          type: integer
+        action:
+          type: string
+        timestamp:
+          type: string
+      required:
+        - id
+        - action
+        - timestamp
+
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string
+      required:
+        - message
+
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: string
+      required:
+        - error
