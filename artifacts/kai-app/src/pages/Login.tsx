@@ -1,12 +1,19 @@
 import React, { useState } from 'react';
 import { useLocation } from 'wouter';
 import { motion } from 'framer-motion';
-import { Sparkles, Loader2 } from 'lucide-react';
+import { Loader2, CheckCircle2, Upload, FileSearch, MessageSquareText, Database } from 'lucide-react';
 import { useLogin, useUpdateLoginStreak } from '@workspace/api-client-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useToast } from '@/hooks/use-toast';
+
+const kaiFeatures = [
+  { icon: Upload, text: 'Upload files & data sources' },
+  { icon: FileSearch, text: 'Search documents instantly' },
+  { icon: MessageSquareText, text: 'Ask Kai anything' },
+  { icon: Database, text: 'Run SQL transformations' },
+];
 
 export default function Login() {
   const [_, setLocation] = useLocation();
@@ -23,12 +30,7 @@ export default function Login() {
 
     login({ data: { username, password } }, {
       onSuccess: () => {
-        // Update streak upon successful login
-        updateStreak(undefined, {
-          onSuccess: () => {
-             setLocation('/');
-          }
-        });
+        updateStreak(undefined, { onSuccess: () => setLocation('/') });
       },
       onError: () => {
         toast({
@@ -43,13 +45,10 @@ export default function Login() {
   const handleDemoLogin = () => {
     setUsername('demo_user');
     setPassword('password123');
-    // Give state time to update visually before submitting
     setTimeout(() => {
       login({ data: { username: 'demo_user', password: 'password123' } }, {
         onSuccess: () => {
-          updateStreak(undefined, {
-            onSuccess: () => setLocation('/')
-          });
+          updateStreak(undefined, { onSuccess: () => setLocation('/') });
         }
       });
     }, 300);
@@ -57,104 +56,152 @@ export default function Login() {
 
   return (
     <div className="min-h-screen w-full flex bg-background">
-      {/* Left Panel - Image/Branding */}
-      <div className="hidden lg:flex flex-1 relative overflow-hidden bg-zinc-950">
-        <img 
-          src={`${import.meta.env.BASE_URL}images/hero-bg.png`} 
-          alt="Abstract 3D gradient" 
-          className="absolute inset-0 w-full h-full object-cover opacity-80 mix-blend-screen"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/20 to-transparent" />
-        <div className="relative z-10 flex flex-col justify-end p-12 h-full">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }} 
-            animate={{ opacity: 1, y: 0 }} 
-            transition={{ delay: 0.2, duration: 0.8 }}
-          >
-            <div className="flex items-center gap-3 mb-6">
-              <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center shadow-lg shadow-primary/50">
-                <Sparkles className="w-7 h-7 text-white" />
-              </div>
-              <h1 className="text-4xl font-bold text-white">Kai Assistant</h1>
+      {/* Left Panel - Kai Branding */}
+      <div className="hidden lg:flex w-[420px] shrink-0 flex-col bg-[hsl(220,50%,17%)] relative overflow-hidden">
+        {/* Background pattern */}
+        <div className="absolute inset-0 opacity-5">
+          <div className="absolute top-20 -left-20 w-64 h-64 bg-blue-400 rounded-full blur-3xl" />
+          <div className="absolute bottom-20 right-0 w-48 h-48 bg-teal-400 rounded-full blur-3xl" />
+        </div>
+
+        <div className="relative z-10 flex flex-col h-full p-10">
+          {/* Logo */}
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-teal-400 flex items-center justify-center shadow-lg">
+              <span className="text-white font-bold text-base">K</span>
             </div>
-            <p className="text-xl text-white/80 max-w-md font-light leading-relaxed">
-              Discover powerful features, build better habits, and unlock your full potential with an assistant that learns how you work.
-            </p>
-          </motion.div>
+            <div>
+              <h1 className="text-white font-bold text-lg leading-none">Kai</h1>
+              <p className="text-white/40 text-[10px] tracking-widest uppercase font-medium mt-0.5">Feature Discovery</p>
+            </div>
+          </div>
+
+          {/* Main copy */}
+          <div className="flex-1 flex flex-col justify-center">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.2, duration: 0.6 }}
+            >
+              <h2 className="text-3xl font-bold text-white leading-tight mb-4">
+                Discover what<br />Kai can do for you
+              </h2>
+              <p className="text-white/50 text-sm leading-relaxed mb-8">
+                A guided feature discovery assistant for new Kai users. Learn faster, work smarter.
+              </p>
+
+              <div className="space-y-3">
+                {kaiFeatures.map((f, i) => {
+                  const Icon = f.icon;
+                  return (
+                    <motion.div
+                      key={i}
+                      initial={{ opacity: 0, x: -12 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: 0.4 + i * 0.1 }}
+                      className="flex items-center gap-3"
+                    >
+                      <div className="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                        <Icon className="w-3.5 h-3.5 text-blue-300" />
+                      </div>
+                      <span className="text-white/70 text-sm">{f.text}</span>
+                    </motion.div>
+                  );
+                })}
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Footer */}
+          <p className="text-white/25 text-xs">© 2025 Kai Smart Feature Discovery</p>
         </div>
       </div>
 
-      {/* Right Panel - Form */}
-      <div className="flex-1 flex items-center justify-center p-8">
-        <motion.div 
-          initial={{ opacity: 0, scale: 0.95 }} 
-          animate={{ opacity: 1, scale: 1 }} 
-          className="w-full max-w-md space-y-8"
+      {/* Right Panel - Login Form */}
+      <div className="flex-1 flex items-center justify-center p-8 bg-background">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5 }}
+          className="w-full max-w-sm space-y-7"
         >
-          <div className="text-center">
-            <h2 className="text-3xl font-bold tracking-tight mb-2">Welcome Back</h2>
-            <p className="text-muted-foreground">Sign in to access your dashboard</p>
+          {/* Mobile logo */}
+          <div className="flex items-center gap-2 lg:hidden">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-teal-400 flex items-center justify-center">
+              <span className="text-white font-bold text-sm">K</span>
+            </div>
+            <span className="font-bold text-foreground">Kai</span>
           </div>
 
-          <form onSubmit={handleLogin} className="space-y-6">
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <Label htmlFor="username">Username</Label>
-                <Input 
-                  id="username" 
-                  type="text" 
-                  placeholder="Enter your username" 
-                  value={username}
-                  onChange={(e) => setUsername(e.target.value)}
-                  className="h-12 bg-muted/50 border-transparent focus:bg-background focus:border-primary transition-all"
-                  required
-                />
+          <div>
+            <h2 className="text-2xl font-bold text-foreground tracking-tight">Sign in to Kai</h2>
+            <p className="text-sm text-muted-foreground mt-1">Welcome back! Enter your credentials to continue.</p>
+          </div>
+
+          <form onSubmit={handleLogin} className="space-y-4">
+            <div className="space-y-1.5">
+              <Label htmlFor="username" className="text-sm font-medium">Username</Label>
+              <Input
+                id="username"
+                type="text"
+                placeholder="Enter your username"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                className="h-10 text-sm bg-card border-border focus:border-primary"
+                autoComplete="username"
+                required
+              />
+            </div>
+            <div className="space-y-1.5">
+              <div className="flex justify-between items-center">
+                <Label htmlFor="password" className="text-sm font-medium">Password</Label>
+                <span className="text-xs text-primary hover:underline cursor-pointer">Forgot password?</span>
               </div>
-              <div className="space-y-2">
-                <div className="flex justify-between items-center">
-                  <Label htmlFor="password">Password</Label>
-                  <span className="text-sm text-primary hover:underline cursor-pointer">Forgot password?</span>
-                </div>
-                <Input 
-                  id="password" 
-                  type="password" 
-                  placeholder="••••••••" 
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="h-12 bg-muted/50 border-transparent focus:bg-background focus:border-primary transition-all"
-                  required
-                />
-              </div>
+              <Input
+                id="password"
+                type="password"
+                placeholder="••••••••"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="h-10 text-sm bg-card border-border focus:border-primary"
+                autoComplete="current-password"
+                required
+              />
             </div>
 
-            <Button 
-              type="submit" 
-              className="w-full h-12 text-base font-semibold shadow-lg shadow-primary/25 transition-all hover:scale-[1.02]"
+            <Button
+              type="submit"
+              className="w-full h-10 text-sm font-semibold bg-primary hover:bg-primary/90 shadow-sm"
               disabled={isPending}
             >
-              {isPending ? <Loader2 className="w-5 h-5 animate-spin mr-2" /> : null}
+              {isPending ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
               {isPending ? "Signing in..." : "Sign In"}
             </Button>
           </form>
 
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t" />
+              <span className="w-full border-t border-border" />
             </div>
-            <div className="relative flex justify-center text-xs uppercase">
-              <span className="bg-background px-2 text-muted-foreground">Or try the demo</span>
+            <div className="relative flex justify-center text-xs">
+              <span className="bg-background px-3 text-muted-foreground">or</span>
             </div>
           </div>
 
-          <Button 
-            variant="outline" 
-            className="w-full h-12" 
+          <Button
+            variant="outline"
+            className="w-full h-10 text-sm font-medium border-border"
             onClick={handleDemoLogin}
             disabled={isPending}
           >
-            Use Demo Account
+            <CheckCircle2 className="w-3.5 h-3.5 mr-2 text-primary" />
+            Try Demo Account
           </Button>
 
+          <p className="text-center text-xs text-muted-foreground">
+            New to Kai?{' '}
+            <span className="text-primary hover:underline cursor-pointer font-medium">Learn what Kai can do →</span>
+          </p>
         </motion.div>
       </div>
     </div>

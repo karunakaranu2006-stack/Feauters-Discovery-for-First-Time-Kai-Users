@@ -25,16 +25,10 @@ export default function Rewards() {
     const duration = 3 * 1000;
     const animationEnd = Date.now() + duration;
     const defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
-
     const randomInRange = (min: number, max: number) => Math.random() * (max - min) + min;
-
-    const interval: any = setInterval(function() {
+    const interval: any = setInterval(function () {
       const timeLeft = animationEnd - Date.now();
-
-      if (timeLeft <= 0) {
-        return clearInterval(interval);
-      }
-
+      if (timeLeft <= 0) return clearInterval(interval);
       const particleCount = 50 * (timeLeft / duration);
       confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } });
       confetti({ ...defaults, particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } });
@@ -42,91 +36,95 @@ export default function Rewards() {
   };
 
   if (isLoading || !rewards) {
-    return <AppLayout><div className="flex justify-center p-20"><div className="animate-spin rounded-full h-12 w-12 border-4 border-primary border-t-transparent"></div></div></AppLayout>;
+    return (
+      <AppLayout>
+        <div className="flex justify-center p-20">
+          <div className="animate-spin rounded-full h-8 w-8 border-2 border-primary border-t-transparent" />
+        </div>
+      </AppLayout>
+    );
   }
 
   return (
     <AppLayout>
-      <div className="space-y-8 pb-20 max-w-4xl mx-auto">
-        
-        {/* Rewards Hero Banner */}
-        <div className="relative w-full rounded-3xl overflow-hidden shadow-xl">
-          <img
-            src={`${import.meta.env.BASE_URL}images/rewards-banner.png`}
-            alt="Rewards"
-            className="w-full h-44 md:h-60 object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent flex flex-col justify-center px-8 md:px-12">
-            <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-lg mb-2">Your Rewards</h1>
-            <p className="text-white/80 text-base md:text-lg max-w-md">Build habits, earn points, and unlock special capabilities.</p>
-          </div>
+      <div className="space-y-6 pb-16 max-w-3xl">
+
+        {/* Page Header */}
+        <div>
+          <h1 className="text-2xl font-bold text-foreground">Your Rewards</h1>
+          <div className="page-header-accent" />
+          <p className="text-sm text-muted-foreground mt-3">
+            Build daily habits, earn points, and unlock special Kai capabilities along the way.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {showCelebration && (
+          <div className="bg-primary/8 border border-primary/25 rounded-lg p-4 flex items-center gap-3">
+            <Trophy className="w-5 h-5 text-primary shrink-0" />
+            <p className="text-sm font-semibold text-primary">Streak milestone reached! You earned a bonus +50 points.</p>
+          </div>
+        )}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Streak Card */}
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}>
-            <Card className="p-8 rounded-3xl border-border bg-gradient-to-br from-orange-500/10 to-transparent relative overflow-hidden flex flex-col items-center text-center">
-              <div className="absolute top-0 right-0 p-4 opacity-10">
-                <Flame className="w-32 h-32 text-orange-500" />
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
+            <Card className="p-6 rounded-lg border border-orange-200 dark:border-orange-900/40 bg-orange-50 dark:bg-orange-950/20 flex flex-col items-center text-center">
+              <div className="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-900/40 text-orange-500 flex items-center justify-center mb-4">
+                <Flame className="w-6 h-6" />
               </div>
-              <div className="w-20 h-20 rounded-full bg-orange-500/20 text-orange-500 flex items-center justify-center mb-6">
-                <Flame className="w-10 h-10" />
-              </div>
-              <h2 className="text-2xl font-bold mb-1">Current Streak</h2>
-              <div className="text-6xl font-black text-orange-500 mb-4">{rewards.loginStreak} <span className="text-2xl text-foreground font-bold">Days</span></div>
-              <p className="text-muted-foreground text-sm max-w-[200px]">Log in every day to keep your streak alive and earn multipliers!</p>
+              <h2 className="text-sm font-semibold text-foreground mb-1">Current Streak</h2>
+              <div className="text-5xl font-black text-orange-500 mb-1">{rewards.loginStreak}</div>
+              <p className="text-xs text-muted-foreground">consecutive days</p>
+              <p className="text-xs text-muted-foreground/70 mt-2 max-w-[160px]">Log in daily to keep your streak and earn multipliers</p>
             </Card>
           </motion.div>
 
           {/* Points Card */}
-          <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.1 }}>
-            <Card className="p-8 rounded-3xl border-border bg-gradient-to-br from-primary/10 to-transparent relative overflow-hidden flex flex-col items-center text-center">
-              <div className="absolute top-0 right-0 p-4 opacity-10">
-                <Star className="w-32 h-32 text-primary" />
+          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08 }}>
+            <Card className="p-6 rounded-lg border border-primary/20 bg-primary/5 flex flex-col items-center text-center">
+              <div className="w-12 h-12 rounded-full bg-primary/10 text-primary flex items-center justify-center mb-4">
+                <Star className="w-6 h-6" />
               </div>
-              <div className="w-20 h-20 rounded-full bg-primary/20 text-primary flex items-center justify-center mb-6">
-                <Star className="w-10 h-10" />
-              </div>
-              <h2 className="text-2xl font-bold mb-1">Total Points</h2>
-              <div className="text-6xl font-black text-primary mb-4">{rewards.rewardPoints.toLocaleString()} <span className="text-2xl text-foreground font-bold">Pts</span></div>
-              <p className="text-muted-foreground text-sm max-w-[200px]">Spend points to unlock advanced features and premium themes.</p>
+              <h2 className="text-sm font-semibold text-foreground mb-1">Total Points</h2>
+              <div className="text-5xl font-black text-primary mb-1">{rewards.rewardPoints.toLocaleString()}</div>
+              <p className="text-xs text-muted-foreground">points earned</p>
+              <p className="text-xs text-muted-foreground/70 mt-2 max-w-[160px]">Redeem points for premium features and themes</p>
             </Card>
           </motion.div>
         </div>
 
         {/* Milestone Progress */}
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
-          <Card className="p-8 rounded-3xl border-border">
-            <div className="flex flex-col md:flex-row gap-6 items-center">
-              <img 
-                src={`${import.meta.env.BASE_URL}images/reward-chest.png`} 
-                alt="Treasure Chest" 
-                className="w-32 h-32 drop-shadow-xl"
-              />
-              <div className="flex-1 w-full space-y-4">
-                <div className="flex justify-between items-end">
-                  <div>
-                    <h3 className="text-xl font-bold flex items-center gap-2">
-                      <Gift className="w-5 h-5 text-accent" /> 
-                      Next Milestone: {rewards.nextMilestone} Days
-                    </h3>
-                    <p className="text-muted-foreground">You're {rewards.progressPercent}% of the way there!</p>
-                  </div>
-                  <Trophy className="w-8 h-8 text-yellow-500 mb-1" />
-                </div>
-                
-                <div className="relative pt-2">
-                  <Progress value={rewards.progressPercent} className="h-4 rounded-full bg-muted" />
-                  <div 
-                    className="absolute top-0 w-6 h-6 bg-accent rounded-full border-4 border-card shadow-md -mt-1 -ml-3 transition-all duration-1000 ease-out" 
-                    style={{ left: `${rewards.progressPercent}%` }}
-                  />
-                </div>
-                
-                <p className="text-sm font-medium text-center md:text-left text-primary">
-                  Reward: +500 Bonus Points & "Power User" Badge
-                </p>
+        <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16 }}>
+          <Card className="p-6 rounded-lg border border-border">
+            <div className="flex items-center gap-2 mb-4">
+              <Gift className="w-4 h-4 text-primary" />
+              <h3 className="text-sm font-semibold text-foreground">Next Milestone: {rewards.nextMilestone} Days</h3>
+            </div>
+
+            <div className="space-y-3">
+              <div className="flex justify-between text-xs text-muted-foreground">
+                <span>Progress toward {rewards.nextMilestone}-day streak</span>
+                <span className="font-medium text-foreground">{rewards.progressPercent}%</span>
               </div>
+              <div className="relative">
+                <Progress value={rewards.progressPercent} className="h-2.5 rounded-full bg-muted" />
+              </div>
+              <p className="text-xs font-medium text-primary">
+                Reward: +500 Bonus Points & "Power User" badge unlocked
+              </p>
+            </div>
+
+            <div className="mt-5 flex items-center gap-3 pt-4 border-t border-border">
+              <img
+                src={`${import.meta.env.BASE_URL}images/reward-chest.png`}
+                alt="Treasure Chest"
+                className="w-12 h-12 drop-shadow-md"
+              />
+              <div>
+                <p className="text-xs font-semibold text-foreground">Keep going!</p>
+                <p className="text-xs text-muted-foreground">You're {rewards.progressPercent}% of the way to the next milestone.</p>
+              </div>
+              <Trophy className="w-5 h-5 text-amber-500 ml-auto" />
             </div>
           </Card>
         </motion.div>

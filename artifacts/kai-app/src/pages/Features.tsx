@@ -6,7 +6,7 @@ import { AppLayout } from '@/components/layout/AppLayout';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
-import { Search, Filter, Layers, Zap, Database, Lock, Globe } from 'lucide-react';
+import { Search, Filter, Layers, Zap, Database, Lock, Globe, ArrowRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
 const categories = ["All", "Productivity", "Security", "Integrations", "Analytics"];
@@ -24,53 +24,50 @@ export default function Features() {
   });
 
   const getIcon = (iconName: string) => {
-    switch(iconName) {
-      case 'zap': return <Zap className="w-8 h-8" />;
-      case 'database': return <Database className="w-8 h-8" />;
-      case 'lock': return <Lock className="w-8 h-8" />;
-      case 'globe': return <Globe className="w-8 h-8" />;
-      default: return <Layers className="w-8 h-8" />;
+    switch (iconName) {
+      case 'zap': return <Zap className="w-5 h-5" />;
+      case 'database': return <Database className="w-5 h-5" />;
+      case 'lock': return <Lock className="w-5 h-5" />;
+      case 'globe': return <Globe className="w-5 h-5" />;
+      default: return <Layers className="w-5 h-5" />;
     }
   };
 
   return (
     <AppLayout>
-      <div className="space-y-8 pb-20">
+      <div className="space-y-6 pb-16">
 
-        {/* Feature Explorer Hero Banner */}
-        <div className="relative w-full rounded-3xl overflow-hidden shadow-xl">
-          <img
-            src={`${import.meta.env.BASE_URL}images/features-banner.png`}
-            alt="Feature Explorer"
-            className="w-full h-44 md:h-60 object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent flex flex-col justify-center px-8 md:px-12">
-            <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-lg mb-2">Feature Explorer</h1>
-            <p className="text-white/80 text-base md:text-lg max-w-md">Discover all the capabilities Kai offers to enhance your workflow.</p>
-          </div>
+        {/* Page Header */}
+        <div>
+          <h1 className="text-2xl font-bold text-foreground">Feature Explorer</h1>
+          <div className="page-header-accent" />
+          <p className="text-sm text-muted-foreground mt-3">
+            Browse all capabilities Kai offers. Filter by category or search to find exactly what you need.
+          </p>
         </div>
 
-        <div className="flex flex-col md:flex-row gap-4 items-center justify-between bg-card p-4 rounded-2xl border border-border shadow-sm">
-          <div className="flex flex-wrap gap-2 w-full md:w-auto">
+        {/* Filters */}
+        <div className="flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between bg-card p-3 rounded-lg border border-border">
+          <div className="flex flex-wrap gap-1.5">
             {categories.map(cat => (
-              <Button
+              <button
                 key={cat}
-                variant={activeCategory === cat ? "default" : "outline"}
-                className={`rounded-full ${activeCategory === cat ? 'shadow-md shadow-primary/25' : ''}`}
-                onClick={() => {
-                  setActiveCategory(cat);
-                  speak(`Filtering by ${cat}`);
-                }}
+                className={`px-3 py-1.5 rounded-md text-xs font-medium transition-all ${
+                  activeCategory === cat
+                    ? 'bg-primary text-white shadow-sm'
+                    : 'bg-muted text-muted-foreground hover:bg-muted/80 hover:text-foreground'
+                }`}
+                onClick={() => { setActiveCategory(cat); speak(`Filtering by ${cat}`); }}
               >
                 {cat}
-              </Button>
+              </button>
             ))}
           </div>
-          <div className="relative w-full md:w-72">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <Input 
-              placeholder="Search features..." 
-              className="pl-9 rounded-full bg-muted/50 border-transparent focus:bg-background"
+          <div className="relative w-full sm:w-64">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-muted-foreground" />
+            <Input
+              placeholder="Search features..."
+              className="pl-8 h-8 text-sm bg-background border-border"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
             />
@@ -78,48 +75,50 @@ export default function Features() {
         </div>
 
         {isLoading ? (
-          <div className="flex justify-center p-20"><div className="animate-spin rounded-full h-12 w-12 border-4 border-primary border-t-transparent"></div></div>
+          <div className="flex justify-center p-20">
+            <div className="animate-spin rounded-full h-8 w-8 border-2 border-primary border-t-transparent" />
+          </div>
         ) : (
-          <motion.div 
+          <motion.div
             layout
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
           >
             {filteredFeatures?.map(feature => (
               <motion.div
                 key={feature.id}
                 layout
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.97 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.9 }}
-                transition={{ duration: 0.2 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.18 }}
               >
-                <Card 
-                  className="h-full flex flex-col p-6 rounded-2xl border border-border/50 hover:border-primary/40 hover:shadow-xl hover:shadow-primary/10 transition-all duration-300 group cursor-pointer"
+                <Card
+                  className="h-full flex flex-col p-5 rounded-lg border border-border hover:border-primary/40 hover:shadow-md transition-all duration-200 group cursor-pointer"
                   onMouseEnter={() => speak(`${feature.name}. ${feature.description}`)}
                 >
-                  <div className="w-16 h-16 rounded-2xl bg-primary/10 text-primary flex items-center justify-center mb-6 group-hover:-translate-y-1 transition-transform">
+                  <div className="w-10 h-10 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
                     {getIcon(feature.icon)}
                   </div>
-                  <h3 className="text-xl font-bold mb-2">{feature.name}</h3>
-                  <p className="text-sm text-muted-foreground flex-1 mb-6">{feature.description}</p>
-                  
-                  <div className="flex items-center justify-between pt-4 border-t border-border/50 mt-auto">
-                    <Badge variant="secondary" className="bg-secondary/10 text-secondary hover:bg-secondary/20 font-medium">
+                  <h3 className="text-sm font-semibold text-foreground mb-1.5 group-hover:text-primary transition-colors">{feature.name}</h3>
+                  <p className="text-xs text-muted-foreground flex-1 mb-4 leading-relaxed">{feature.description}</p>
+
+                  <div className="flex items-center justify-between pt-3 border-t border-border/60 mt-auto">
+                    <Badge variant="secondary" className="bg-primary/8 text-primary text-[10px] font-medium border-0">
                       {feature.category}
                     </Badge>
-                    <span className="text-xs text-muted-foreground font-medium">
+                    <span className="text-[10px] text-muted-foreground font-medium">
                       {feature.usageCount} uses
                     </span>
                   </div>
                 </Card>
               </motion.div>
             ))}
-            
+
             {filteredFeatures?.length === 0 && (
               <div className="col-span-full py-20 text-center flex flex-col items-center justify-center">
-                <Filter className="w-12 h-12 text-muted-foreground/30 mb-4" />
-                <h3 className="text-xl font-semibold">No features found</h3>
-                <p className="text-muted-foreground mt-2">Try adjusting your filters or search query.</p>
+                <Filter className="w-8 h-8 text-muted-foreground/30 mb-3" />
+                <h3 className="text-sm font-semibold">No features found</h3>
+                <p className="text-xs text-muted-foreground mt-1">Try adjusting your filters or search query.</p>
               </div>
             )}
           </motion.div>

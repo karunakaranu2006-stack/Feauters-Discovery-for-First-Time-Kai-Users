@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Search, Mic, ArrowRight, Zap, BellRing, Info, Sparkles, Volume2 } from 'lucide-react';
+import { Search, Mic, ArrowRight, Zap, BellRing, Info, Sparkles, Volume2, Upload, FileSearch, MessageSquareText, Database, Play, BookOpen } from 'lucide-react';
 import { useGetCurrentUser, useGetFeatureSuggestions } from '@workspace/api-client-react';
 import { useAppStore, translations } from '@/store/use-app-store';
 import { useSpeech } from '@/hooks/use-speech';
@@ -11,6 +11,51 @@ import { Card } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { AppLayout } from '@/components/layout/AppLayout';
 
+const quickActions = [
+  {
+    icon: Upload,
+    label: 'Upload a File',
+    description: 'Import data sources, CSVs, or documents into Kai',
+    color: 'text-blue-500',
+    bg: 'bg-blue-500/10',
+  },
+  {
+    icon: FileSearch,
+    label: 'Search Documents',
+    description: 'Find any file, table, or transformation instantly',
+    color: 'text-teal-500',
+    bg: 'bg-teal-500/10',
+  },
+  {
+    icon: MessageSquareText,
+    label: 'Ask Kai a Question',
+    description: 'Chat with Kai about your data or workflow',
+    color: 'text-violet-500',
+    bg: 'bg-violet-500/10',
+  },
+  {
+    icon: Database,
+    label: 'Browse Transformations',
+    description: 'View and manage SQL or Python transformations',
+    color: 'text-amber-500',
+    bg: 'bg-amber-500/10',
+  },
+  {
+    icon: Play,
+    label: 'Run a Job',
+    description: 'Trigger a pipeline or data flow manually',
+    color: 'text-green-500',
+    bg: 'bg-green-500/10',
+  },
+  {
+    icon: BookOpen,
+    label: 'View Documentation',
+    description: 'Explore guides, tutorials, and API references',
+    color: 'text-rose-500',
+    bg: 'bg-rose-500/10',
+  },
+];
+
 export default function Dashboard() {
   const { data: user } = useGetCurrentUser();
   const { data: suggestions, isLoading: suggestionsLoading } = useGetFeatureSuggestions({ context: 'dashboard' });
@@ -18,12 +63,11 @@ export default function Dashboard() {
   const t = translations[language];
   const { speak } = useSpeech();
   const [searchQuery, setSearchQuery] = useState('');
-  
+
   const { isListening, startListening, stopListening } = useVoiceCommand((text) => {
     setSearchQuery(text);
   });
 
-  // Inactivity tracking
   const [showInactivityTip, setShowInactivityTip] = useState(false);
   useEffect(() => {
     let timeout: NodeJS.Timeout;
@@ -44,125 +88,155 @@ export default function Dashboard() {
 
   const containerVariants = {
     hidden: { opacity: 0 },
-    show: { opacity: 1, transition: { staggerChildren: 0.1 } }
+    show: { opacity: 1, transition: { staggerChildren: 0.07 } }
   };
   const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0 }
+    hidden: { opacity: 0, y: 16 },
+    show: { opacity: 1, y: 0, transition: { duration: 0.35 } }
   };
+
+  const now = new Date();
+  const hour = now.getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
 
   return (
     <AppLayout>
-      <motion.div variants={containerVariants} initial="hidden" animate="show" className="space-y-8 pb-20">
+      <motion.div variants={containerVariants} initial="hidden" animate="show" className="space-y-8 pb-16">
 
-        {/* Hero Banner with overlay text */}
-        <motion.div variants={itemVariants} className="relative w-full rounded-3xl overflow-hidden shadow-2xl">
-          <img
-            src={`${import.meta.env.BASE_URL}images/dashboard-banner.png`}
-            alt="Kai Dashboard Hero"
-            className="w-full h-52 md:h-72 object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent flex flex-col justify-center px-8 md:px-12">
-            <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-lg mb-2">
-              {t.welcome}, <span className="text-violet-300">{user?.username ?? "Explorer"}</span> 👋
-            </h1>
-            <p className="text-white/80 text-base md:text-lg max-w-md">What would you like to explore today?</p>
-          </div>
+        {/* Page Header */}
+        <motion.div variants={itemVariants}>
+          <p className="text-sm font-medium text-muted-foreground mb-1">{greeting}</p>
+          <h1 className="text-2xl font-bold text-foreground">
+            Welcome back, <span className="text-primary">{user?.username ?? 'Explorer'}</span>
+          </h1>
+          <div className="page-header-accent mt-2" />
+          <p className="text-muted-foreground text-sm mt-3">
+            Here's what Kai can help you with today. Start with a quick action or explore recommended features.
+          </p>
         </motion.div>
 
-        {/* Voice Search Bar */}
-        <motion.div variants={itemVariants} className="relative group">
-          <div className="absolute inset-0 bg-primary/20 rounded-2xl blur-xl group-focus-within:bg-primary/30 transition-all" />
-          <div className="relative flex items-center bg-card rounded-2xl border border-border/50 shadow-sm p-1">
-            <Search className="w-5 h-5 text-muted-foreground ml-3" />
-            <Input 
+        {/* Search Bar */}
+        <motion.div variants={itemVariants}>
+          <div className="flex items-center bg-card rounded-lg border border-border shadow-sm p-1 max-w-2xl">
+            <Search className="w-4 h-4 text-muted-foreground ml-3 shrink-0" />
+            <Input
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder={isListening ? "Listening..." : t.search}
-              className="border-0 shadow-none focus-visible:ring-0 bg-transparent"
+              placeholder={isListening ? 'Listening...' : 'Search features, ask Kai anything...'}
+              className="border-0 shadow-none focus-visible:ring-0 bg-transparent text-sm"
             />
-            <Button 
-              variant={isListening ? "destructive" : "ghost"} 
-              size="icon" 
-              className={`rounded-xl mr-1 transition-all ${isListening ? 'animate-pulse' : ''}`}
+            <Button
+              variant={isListening ? 'destructive' : 'ghost'}
+              size="icon"
+              className={`rounded-md mr-1 h-8 w-8 transition-all ${isListening ? 'animate-pulse' : ''}`}
               onClick={isListening ? stopListening : startListening}
             >
-              <Mic className="w-5 h-5" />
+              <Mic className="w-4 h-4" />
             </Button>
           </div>
         </motion.div>
 
         {/* Inactivity Tip */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, height: 0 }}
           animate={{ opacity: showInactivityTip ? 1 : 0, height: showInactivityTip ? 'auto' : 0 }}
           className="overflow-hidden"
         >
-          <div className="bg-accent/10 border border-accent/20 rounded-xl p-4 flex items-start gap-3 text-accent-foreground">
-            <Info className="w-5 h-5 text-accent mt-0.5" />
+          <div className="bg-primary/8 border border-primary/20 rounded-lg p-3.5 flex items-start gap-3">
+            <Info className="w-4 h-4 text-primary mt-0.5 shrink-0" />
             <div>
-              <p className="font-medium text-accent">Need some help?</p>
-              <p className="text-sm opacity-90">Try clicking one of the suggested features below to get started, or use the microphone to ask Kai a question.</p>
+              <p className="text-sm font-semibold text-primary">Need a hand?</p>
+              <p className="text-xs text-muted-foreground mt-0.5">
+                Try one of the quick actions below, or use the microphone to ask Kai a question out loud.
+              </p>
             </div>
           </div>
         </motion.div>
 
-        {/* Suggestions Grid */}
+        {/* Quick Actions — Getting Started */}
         <motion.div variants={itemVariants}>
-          <div className="flex items-center justify-between mb-4">
-            <h2 className="text-2xl font-bold flex items-center gap-2">
-              <Sparkles className="w-6 h-6 text-primary" /> 
-              Recommended for You
-            </h2>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {suggestionsLoading ? (
-              Array.from({ length: 3 }).map((_, i) => (
-                <Skeleton key={i} className="h-48 rounded-2xl" />
-              ))
-            ) : suggestions?.map((feature) => (
-              <Card 
-                key={feature.id} 
-                className="group p-6 rounded-2xl hover:shadow-xl hover:shadow-primary/5 transition-all duration-300 cursor-pointer overflow-hidden border border-border/50 hover:border-primary/30 relative"
-                onMouseEnter={() => speak(feature.title)}
-              >
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-                <div className="relative z-10 flex flex-col h-full justify-between">
-                  <div>
-                    <div className="w-12 h-12 rounded-xl bg-primary/10 flex items-center justify-center text-primary mb-4 group-hover:scale-110 transition-transform">
-                      {feature.icon === 'zap' && <Zap className="w-6 h-6" />}
-                      {feature.icon === 'bell' && <BellRing className="w-6 h-6" />}
-                      {feature.icon === 'sparkles' && <Sparkles className="w-6 h-6" />}
-                      {!['zap', 'bell', 'sparkles'].includes(feature.icon) && <Sparkles className="w-6 h-6" />}
-                    </div>
-                    <h3 className="font-bold text-xl mb-2">{feature.title}</h3>
-                    <p className="text-muted-foreground text-sm line-clamp-2">{feature.description}</p>
+          <h2 className="text-base font-semibold text-foreground mb-1">Getting Started</h2>
+          <p className="text-xs text-muted-foreground mb-4">The most common things new Kai users do first.</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {quickActions.map((action, i) => {
+              const Icon = action.icon;
+              return (
+                <motion.div
+                  key={i}
+                  variants={itemVariants}
+                  whileHover={{ y: -2 }}
+                  className="bg-card border border-border rounded-lg p-4 flex items-start gap-3 cursor-pointer hover:border-primary/40 hover:shadow-sm transition-all group"
+                  onMouseEnter={() => speak(action.label)}
+                >
+                  <div className={`w-9 h-9 rounded-lg ${action.bg} flex items-center justify-center shrink-0`}>
+                    <Icon className={`w-4.5 h-4.5 ${action.color}`} />
                   </div>
-                  <div className="mt-6 flex items-center text-sm font-semibold text-primary group-hover:translate-x-1 transition-transform">
-                    {feature.action} <ArrowRight className="w-4 h-4 ml-1" />
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-foreground group-hover:text-primary transition-colors">{action.label}</p>
+                    <p className="text-xs text-muted-foreground mt-0.5 leading-relaxed">{action.description}</p>
                   </div>
-                </div>
-              </Card>
-            ))}
+                  <ArrowRight className="w-3.5 h-3.5 text-muted-foreground/40 group-hover:text-primary shrink-0 mt-0.5 ml-auto opacity-0 group-hover:opacity-100 transition-all" />
+                </motion.div>
+              );
+            })}
           </div>
         </motion.div>
 
-        {/* Did You Know — mascot section */}
-        <motion.div variants={itemVariants} className="mt-12 bg-gradient-to-r from-card to-primary/5 rounded-3xl p-8 border border-border shadow-sm flex flex-col md:flex-row items-center gap-8 relative overflow-hidden">
-          <div className="absolute -right-20 -bottom-20 w-64 h-64 bg-primary/20 blur-3xl rounded-full" />
-          <img 
-            src={`${import.meta.env.BASE_URL}images/kai-mascot.png`} 
-            alt="Kai Mascot" 
-            className="w-32 h-32 md:w-48 md:h-48 drop-shadow-2xl animate-in slide-in-from-bottom-4 duration-1000"
-          />
-          <div className="flex-1 relative z-10 text-center md:text-left">
-            <h3 className="text-2xl font-bold mb-3">{t.did_you_know}</h3>
-            <p className="text-lg text-muted-foreground max-w-xl">
-              You can customize how Kai looks and sounds by clicking the settings gear on the right side of the screen. Try out the <strong>High Contrast</strong> mode or the <strong>Readable Font</strong> option!
-            </p>
-            <Button className="mt-6 rounded-full px-8" size="lg" onClick={() => speak("You can customize how Kai looks and sounds by clicking the settings gear.")}>
-              <Volume2 className="w-4 h-4 mr-2" /> Read Aloud
+        {/* Recommendations */}
+        <motion.div variants={itemVariants}>
+          <div className="flex items-center justify-between mb-4">
+            <div>
+              <h2 className="text-base font-semibold text-foreground flex items-center gap-2">
+                <Sparkles className="w-4 h-4 text-primary" />
+                Recommended for You
+              </h2>
+              <p className="text-xs text-muted-foreground mt-0.5">Personalized based on your usage patterns.</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {suggestionsLoading
+              ? Array.from({ length: 3 }).map((_, i) => <Skeleton key={i} className="h-36 rounded-lg" />)
+              : suggestions?.map((feature) => (
+                <Card
+                  key={feature.id}
+                  className="p-5 rounded-lg hover:shadow-md hover:border-primary/30 transition-all duration-200 cursor-pointer group border-border"
+                  onMouseEnter={() => speak(feature.title)}
+                >
+                  <div className="w-9 h-9 rounded-lg bg-primary/10 flex items-center justify-center text-primary mb-3 group-hover:scale-105 transition-transform">
+                    {feature.icon === 'zap' && <Zap className="w-4 h-4" />}
+                    {feature.icon === 'bell' && <BellRing className="w-4 h-4" />}
+                    {!['zap', 'bell'].includes(feature.icon) && <Sparkles className="w-4 h-4" />}
+                  </div>
+                  <h3 className="font-semibold text-sm text-foreground mb-1">{feature.title}</h3>
+                  <p className="text-xs text-muted-foreground line-clamp-2">{feature.description}</p>
+                  <div className="mt-3 flex items-center text-xs font-semibold text-primary group-hover:translate-x-0.5 transition-transform">
+                    {feature.action} <ArrowRight className="w-3 h-3 ml-1" />
+                  </div>
+                </Card>
+              ))}
+          </div>
+        </motion.div>
+
+        {/* Kai Tip Box */}
+        <motion.div variants={itemVariants}>
+          <div className="bg-card border border-border rounded-lg p-5 flex flex-col md:flex-row items-start md:items-center gap-4">
+            <div className="w-10 h-10 rounded-xl bg-gradient-primary flex items-center justify-center shrink-0">
+              <span className="text-white font-bold text-base">K</span>
+            </div>
+            <div className="flex-1">
+              <p className="text-sm font-semibold text-foreground">{t.did_you_know}</p>
+              <p className="text-xs text-muted-foreground mt-1 max-w-lg leading-relaxed">
+                You can customize how Kai looks and sounds using the accessibility toolbar on the right side. Try <strong>High Contrast</strong> mode or the <strong>Readable Font</strong> option for a better experience.
+              </p>
+            </div>
+            <Button
+              size="sm"
+              variant="outline"
+              className="shrink-0 text-xs"
+              onClick={() => speak("You can customize how Kai looks and sounds by clicking the settings gear.")}
+            >
+              <Volume2 className="w-3 h-3 mr-1.5" /> Read Aloud
             </Button>
           </div>
         </motion.div>

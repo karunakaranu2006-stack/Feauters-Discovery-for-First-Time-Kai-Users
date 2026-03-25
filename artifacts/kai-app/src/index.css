@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Lexend:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Lexend:wght@400;500;600&display=swap');
 @import "tailwindcss";
 @import "tw-animate-css";
 @plugin "@tailwindcss/typography";
@@ -53,86 +53,85 @@
 }
 
 :root {
-  /* LIGHT MODE - Crisp, modern slate and bright accents */
-  --background: 220 33% 98%;
-  --foreground: 224 71% 10%;
-  
-  --card: 0 0% 100%;
-  --card-foreground: 224 71% 10%;
-  --card-border: 220 20% 90%;
-  
-  --popover: 0 0% 100%;
-  --popover-foreground: 224 71% 10%;
-  --popover-border: 220 20% 90%;
-  
-  /* Primary: Vivid Deep Purple */
-  --primary: 262 83% 58%;
-  --primary-foreground: 210 40% 98%;
-  --primary-border: 262 83% 50%;
-  
-  /* Secondary: Bright Electric Blue */
-  --secondary: 221 83% 53%;
-  --secondary-foreground: 210 40% 98%;
-  --secondary-border: 221 83% 45%;
-  
-  --muted: 220 14% 96%;
-  --muted-foreground: 220 15% 45%;
-  --muted-border: 220 20% 90%;
-  
-  --accent: 280 85% 65%;
-  --accent-foreground: 210 40% 98%;
-  --accent-border: 280 85% 55%;
-  
-  --destructive: 348 83% 58%;
-  --destructive-foreground: 210 40% 98%;
-  --destructive-border: 348 83% 50%;
-  
-  --border: 220 20% 90%;
-  --input: 220 20% 90%;
-  --ring: 262 83% 58%;
-  
-  --radius: 0.75rem;
+  /* LIGHT MODE - Clean enterprise blue/white (Kai-style) */
+  --background: 210 20% 98%;
+  --foreground: 220 40% 13%;
 
-  --font-body: 'Plus Jakarta Sans', sans-serif;
-  --font-display-custom: 'Outfit', sans-serif;
+  --card: 0 0% 100%;
+  --card-foreground: 220 40% 13%;
+  --card-border: 214 20% 91%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 220 40% 13%;
+  --popover-border: 214 20% 91%;
+
+  /* Primary: Vivid Enterprise Blue */
+  --primary: 217 91% 52%;
+  --primary-foreground: 0 0% 100%;
+  --primary-border: 217 91% 44%;
+
+  /* Secondary: Teal-Blue accent */
+  --secondary: 199 89% 46%;
+  --secondary-foreground: 0 0% 100%;
+  --secondary-border: 199 89% 38%;
+
+  --muted: 214 20% 95%;
+  --muted-foreground: 220 14% 46%;
+  --muted-border: 214 20% 88%;
+
+  --accent: 217 91% 52%;
+  --accent-foreground: 0 0% 100%;
+  --accent-border: 217 91% 44%;
+
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 100%;
+  --destructive-border: 0 84% 52%;
+
+  --border: 214 20% 91%;
+  --input: 214 20% 91%;
+  --ring: 217 91% 52%;
+
+  --radius: 0.5rem;
+
+  --font-body: 'Inter', sans-serif;
+  --font-display-custom: 'Inter', sans-serif;
 }
 
 .dark {
-  /* DARK MODE - Deep indigo and purple hues */
-  --background: 230 40% 6%;
-  --foreground: 210 40% 98%;
-  
-  --card: 230 40% 9%;
-  --card-foreground: 210 40% 98%;
-  --card-border: 230 40% 15%;
-  
-  --popover: 230 40% 9%;
-  --popover-foreground: 210 40% 98%;
-  --popover-border: 230 40% 15%;
-  
-  --primary: 262 83% 65%;
-  --primary-foreground: 210 40% 98%;
-  --primary-border: 262 83% 75%;
-  
-  --secondary: 221 83% 65%;
-  --secondary-foreground: 210 40% 98%;
-  --secondary-border: 221 83% 75%;
-  
-  --muted: 230 40% 15%;
-  --muted-foreground: 220 15% 65%;
-  --muted-border: 230 40% 20%;
-  
-  --accent: 280 85% 70%;
-  --accent-foreground: 210 40% 98%;
-  --accent-border: 280 85% 80%;
-  
-  --border: 230 40% 15%;
-  --input: 230 40% 15%;
-  --ring: 262 83% 65%;
+  /* DARK MODE - Deep Navy (Keboola/enterprise style) */
+  --background: 222 47% 10%;
+  --foreground: 210 30% 95%;
+
+  --card: 222 47% 13%;
+  --card-foreground: 210 30% 95%;
+  --card-border: 222 40% 20%;
+
+  --popover: 222 47% 13%;
+  --popover-foreground: 210 30% 95%;
+  --popover-border: 222 40% 20%;
+
+  --primary: 217 91% 60%;
+  --primary-foreground: 0 0% 100%;
+  --primary-border: 217 91% 68%;
+
+  --secondary: 199 89% 54%;
+  --secondary-foreground: 0 0% 100%;
+  --secondary-border: 199 89% 62%;
+
+  --muted: 222 40% 18%;
+  --muted-foreground: 220 15% 60%;
+  --muted-border: 222 40% 24%;
+
+  --accent: 217 91% 60%;
+  --accent-foreground: 0 0% 100%;
+  --accent-border: 217 91% 68%;
+
+  --border: 222 40% 20%;
+  --input: 222 40% 20%;
+  --ring: 217 91% 60%;
 }
 
 .high-contrast {
-  /* HIGH CONTRAST MODE OVERRIDES */
   --background: 0 0% 0%;
   --foreground: 0 0% 100%;
   --card: 0 0% 5%;
@@ -167,6 +166,7 @@
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display-custom);
+    font-weight: 600;
   }
 }
 
@@ -188,33 +188,44 @@
   font-size: 125%;
 }
 
-/* Custom Gradients */
+/* Kai brand gradient */
 .bg-gradient-primary {
-  background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
+  background: linear-gradient(135deg, hsl(217, 91%, 52%), hsl(199, 89%, 46%));
 }
 .bg-gradient-accent {
-  background: linear-gradient(135deg, hsl(var(--accent)), hsl(var(--primary)));
+  background: linear-gradient(135deg, hsl(199, 89%, 46%), hsl(217, 91%, 52%));
 }
 
-.glass-panel {
-  @apply bg-background/70 backdrop-blur-xl border border-white/10 shadow-xl;
+/* Sidebar specific */
+.kai-sidebar {
+  background: hsl(220, 50%, 17%);
+  color: hsl(210, 30%, 88%);
 }
-.dark .glass-panel {
-  @apply bg-background/60 border-white/5;
+.dark .kai-sidebar {
+  background: hsl(222, 50%, 8%);
 }
 
-/* Scrollbar styling */
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 6px;
+  height: 6px;
 }
 ::-webkit-scrollbar-track {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--muted-foreground) / 0.3);
-  border-radius: 4px;
+  background: hsl(var(--muted-foreground) / 0.25);
+  border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: hsl(var(--muted-foreground) / 0.5);
+  background: hsl(var(--muted-foreground) / 0.4);
+}
+
+/* Page header accent line */
+.page-header-accent {
+  width: 3rem;
+  height: 3px;
+  background: hsl(var(--primary));
+  border-radius: 2px;
+  margin-top: 0.5rem;
 }

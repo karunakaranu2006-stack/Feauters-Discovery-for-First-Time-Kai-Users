@@ -15,80 +15,80 @@ export default function Suggestions() {
 
   const handleCopy = (text: string) => {
     navigator.clipboard.writeText(text);
-    toast({
-      title: "Copied to clipboard",
-      description: "You can now paste this prompt anywhere.",
-    });
+    toast({ title: "Copied to clipboard", description: "You can now paste this prompt anywhere." });
     speak("Prompt copied to clipboard");
   };
 
   const handleTry = (prompt: string) => {
-    toast({
-      title: "Action Initiated",
-      description: `Trying prompt: "${prompt.substring(0, 30)}..."`,
-    });
+    toast({ title: "Action Initiated", description: `Trying: "${prompt.substring(0, 40)}..."` });
     speak("Initiating action");
   };
 
   return (
     <AppLayout>
-      <div className="space-y-8 pb-20 max-w-5xl mx-auto">
-        
-        {/* Suggestions Hero Banner */}
-        <div className="relative w-full rounded-3xl overflow-hidden shadow-xl">
-          <img
-            src={`${import.meta.env.BASE_URL}images/suggestions-banner.png`}
-            alt="Starter Templates"
-            className="w-full h-44 md:h-60 object-cover"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/30 to-transparent flex flex-col justify-center px-8 md:px-12">
-            <h1 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight drop-shadow-lg mb-2">Starter Templates</h1>
-            <p className="text-white/80 text-base md:text-lg max-w-md">
-              Not sure what to ask Kai? Use these pre-built prompts to instantly get started.
-            </p>
-          </div>
+      <div className="space-y-6 pb-16 max-w-4xl">
+
+        {/* Page Header */}
+        <div>
+          <h1 className="text-2xl font-bold text-foreground">Starter Templates</h1>
+          <div className="page-header-accent" />
+          <p className="text-sm text-muted-foreground mt-3">
+            Not sure what to ask Kai? Use these ready-made prompts to instantly get value from the platform.
+          </p>
         </div>
 
-        <div className="space-y-6">
+        <div className="space-y-4">
           {isLoading ? (
-            <div className="flex justify-center py-10"><div className="animate-spin rounded-full h-8 w-8 border-4 border-primary border-t-transparent"></div></div>
+            <div className="flex justify-center py-10">
+              <div className="animate-spin rounded-full h-8 w-8 border-2 border-primary border-t-transparent" />
+            </div>
           ) : (
             templates?.map((template, idx) => (
               <motion.div
                 key={template.id}
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: idx * 0.1 }}
+                transition={{ delay: idx * 0.08 }}
               >
-                <Card className="p-6 md:p-8 rounded-3xl border-border/50 hover:shadow-xl transition-shadow bg-gradient-to-br from-card to-card hover:from-card hover:to-primary/5">
-                  <div className="flex flex-col md:flex-row gap-6 items-start md:items-center justify-between">
-                    <div className="flex-1 space-y-2">
-                      <div className="flex items-center gap-2 mb-1">
-                        <MessageSquare className="w-5 h-5 text-primary" />
-                        <h3 className="text-xl font-bold">{template.title}</h3>
+                <Card className="p-5 rounded-lg border border-border hover:border-primary/30 hover:shadow-sm transition-all">
+                  <div className="flex flex-col md:flex-row gap-5 items-start md:items-center justify-between">
+                    <div className="flex-1 space-y-2 min-w-0">
+                      <div className="flex items-center gap-2">
+                        <div className="w-6 h-6 rounded-md bg-primary/10 flex items-center justify-center shrink-0">
+                          <MessageSquare className="w-3.5 h-3.5 text-primary" />
+                        </div>
+                        <h3 className="text-sm font-semibold text-foreground">{template.title}</h3>
                       </div>
-                      <p className="text-muted-foreground">{template.description}</p>
-                      
-                      <div className="mt-4 p-4 rounded-xl bg-muted/50 border border-border font-mono text-sm relative group">
+                      <p className="text-xs text-muted-foreground">{template.description}</p>
+
+                      <div className="mt-2 p-3 rounded-md bg-muted border border-border font-mono text-xs relative group leading-relaxed">
                         {template.prompt}
-                        <Button 
-                          size="icon" 
-                          variant="ghost" 
-                          className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity"
+                        <button
+                          className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded hover:bg-background"
                           onClick={() => handleCopy(template.prompt)}
                         >
-                          <Copy className="w-4 h-4" />
-                        </Button>
+                          <Copy className="w-3 h-3 text-muted-foreground" />
+                        </button>
                       </div>
                     </div>
-                    
-                    <div className="flex md:flex-col gap-3 w-full md:w-auto shrink-0">
-                      <Button 
-                        className="w-full rounded-xl py-6 bg-primary hover:bg-primary/90 shadow-lg shadow-primary/20"
+
+                    <div className="flex gap-2 w-full md:w-auto shrink-0">
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="text-xs h-8"
+                        onClick={() => handleCopy(template.prompt)}
+                        onMouseEnter={() => speak(`Copy ${template.title}`)}
+                      >
+                        <Copy className="w-3 h-3 mr-1.5" /> Copy
+                      </Button>
+                      <Button
+                        size="sm"
+                        className="text-xs h-8 bg-primary hover:bg-primary/90"
                         onClick={() => handleTry(template.prompt)}
                         onMouseEnter={() => speak(`Try ${template.title}`)}
                       >
-                        <PlayCircle className="w-5 h-5 mr-2" /> Try This
+                        <PlayCircle className="w-3 h-3 mr-1.5" /> Try This
                       </Button>
                     </div>
                   </div>

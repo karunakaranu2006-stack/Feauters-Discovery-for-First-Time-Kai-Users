@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link, useLocation } from 'wouter';
 import { motion } from 'framer-motion';
-import { LayoutDashboard, Sparkles, Lightbulb, Trophy, UserCircle, LogOut } from 'lucide-react';
+import { LayoutDashboard, Sparkles, Lightbulb, Trophy, UserCircle, LogOut, MessageSquareText } from 'lucide-react';
 import { useAppStore, translations } from '@/store/use-app-store';
 import { useSpeech } from '@/hooks/use-speech';
 import { Button } from '@/components/ui/button';
@@ -31,60 +31,75 @@ export function Sidebar() {
   ];
 
   return (
-    <div className="w-72 h-screen flex flex-col bg-card/50 backdrop-blur-xl border-r border-border shrink-0 sticky top-0">
-      <div className="p-6 pb-2 flex items-center gap-3">
-        <div className="w-10 h-10 rounded-2xl bg-gradient-primary flex items-center justify-center shadow-lg shadow-primary/20">
-          <Sparkles className="w-6 h-6 text-white" />
+    <div className="kai-sidebar w-60 h-screen flex flex-col shrink-0 sticky top-0">
+      {/* Logo / Brand */}
+      <div className="px-5 py-5 flex items-center gap-2.5 border-b border-white/10">
+        <div className="w-8 h-8 rounded-lg bg-gradient-primary flex items-center justify-center shadow-lg">
+          <span className="text-white font-bold text-sm">K</span>
         </div>
-        <h1 className="text-2xl font-bold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-foreground to-foreground/70">
-          Kai
-        </h1>
+        <div>
+          <h1 className="text-white font-bold text-base leading-none tracking-wide">Kai</h1>
+          <p className="text-white/40 text-[10px] font-medium tracking-widest uppercase mt-0.5">Feature Discovery</p>
+        </div>
       </div>
 
-      <nav className="flex-1 px-4 py-8 space-y-2 overflow-y-auto">
+      {/* Navigation */}
+      <nav className="flex-1 px-3 py-5 space-y-0.5 overflow-y-auto">
+        <p className="text-white/30 text-[10px] font-semibold tracking-widest uppercase px-3 mb-3">Navigation</p>
         {navItems.map((item) => {
           const isActive = location === item.href;
           const Icon = item.icon;
           return (
             <Link key={item.href} href={item.href}>
-              <div 
+              <div
                 className={`
-                  flex items-center gap-4 px-4 py-3.5 rounded-xl cursor-pointer transition-all duration-200 group relative
-                  ${isActive 
-                    ? 'text-primary bg-primary/10 font-semibold' 
-                    : 'text-muted-foreground hover:bg-muted hover:text-foreground'}
+                  flex items-center gap-3 px-3 py-2.5 rounded-lg cursor-pointer transition-all duration-150 group relative text-sm
+                  ${isActive
+                    ? 'bg-white/15 text-white font-medium'
+                    : 'text-white/60 hover:bg-white/8 hover:text-white/90'}
                 `}
                 onMouseEnter={() => speak(item.label)}
               >
                 {isActive && (
-                  <motion.div 
+                  <motion.div
                     layoutId="sidebar-active"
-                    className="absolute inset-0 bg-primary/10 rounded-xl"
+                    className="absolute left-0 top-1/2 -translate-y-1/2 w-0.5 h-5 bg-primary rounded-full"
                     initial={false}
-                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                    transition={{ type: "spring", stiffness: 400, damping: 35 }}
                   />
                 )}
-                <Icon className={`w-5 h-5 relative z-10 transition-transform duration-300 ${isActive ? 'scale-110' : 'group-hover:scale-110'}`} />
-                <span className="relative z-10">{item.label}</span>
+                <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-primary' : ''}`} />
+                <span>{item.label}</span>
               </div>
             </Link>
           );
         })}
       </nav>
 
-      <div className="p-4 border-t border-border">
-        <Button 
-          variant="ghost" 
-          className="w-full justify-start text-muted-foreground hover:text-destructive hover:bg-destructive/10"
-          onClick={() => {
-            speak("Logout");
-            handleLogout();
-          }}
+      {/* Chat with Kai CTA */}
+      <div className="px-3 pb-3">
+        <div className="bg-primary/20 border border-primary/30 rounded-lg p-3 mb-3">
+          <div className="flex items-center gap-2 mb-1.5">
+            <MessageSquareText className="w-4 h-4 text-primary" />
+            <span className="text-white text-xs font-semibold">Need help?</span>
+          </div>
+          <p className="text-white/50 text-[11px] leading-relaxed mb-2">Ask Kai anything about the platform features.</p>
+          <div className="bg-primary text-white text-xs font-medium py-1.5 px-3 rounded-md text-center cursor-pointer hover:bg-primary/90 transition-colors">
+            Open Kai Chat
+          </div>
+        </div>
+      </div>
+
+      {/* Logout */}
+      <div className="px-3 pb-4 border-t border-white/10 pt-3">
+        <button
+          className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-white/50 hover:text-red-400 hover:bg-red-500/10 transition-all text-sm cursor-pointer"
+          onClick={() => { speak("Logout"); handleLogout(); }}
           onMouseEnter={() => speak("Logout")}
         >
-          <LogOut className="w-5 h-5 mr-3" />
+          <LogOut className="w-4 h-4" />
           Logout
-        </Button>
+        </button>
       </div>
     </div>
   );
